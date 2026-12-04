@@ -8,7 +8,12 @@ export type CadView = {
   };
 };
 
-type FeaturedProject = { id: string; label: string; theme: string } & (
+type FeaturedProject = {
+  id: string;
+  label: string;
+  theme: string;
+  slug?: string;
+} & (
   | { kind: 'subsystems'; views: CadView[]; small?: boolean }
   | {
       kind: 'image';
@@ -23,6 +28,7 @@ type FeaturedProject = { id: string; label: string; theme: string } & (
 export const featuredProjects: FeaturedProject[] = [
   {
     id: 'cad-1',
+    slug: 'high-stakes',
     label: 'High Stakes Robot',
     theme: 'cad-theme-1',
     kind: 'subsystems',
@@ -47,6 +53,7 @@ export const featuredProjects: FeaturedProject[] = [
   },
   {
     id: 'cad-2',
+    slug: 'push-back',
     label: 'Push Back Slingshot',
     theme: 'cad-theme-2',
     kind: 'subsystems',

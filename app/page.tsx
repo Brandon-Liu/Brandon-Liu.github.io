@@ -5,6 +5,10 @@ import { AboutSection } from '@/components/about-section';
 import { ExperienceSection } from '@/components/experience-section';
 import { ContactSection } from '@/components/contact-section';
 import { featuredProjects } from '@/components/featured-projects';
+import {
+  ProjectPreviewLink,
+  ProjectPreviewProvider,
+} from '@/components/project-preview';
 
 export const dynamic = 'force-static';
 
@@ -21,9 +25,11 @@ const cadProjects: {
   width?: number;
   height?: number;
   viewBox?: string;
+  slug?: string;
 }[] = [
   ...featuredProjects.map((project) => ({
     label: project.label,
+    slug: project.slug,
     width: project.kind === 'subsystems' ? 1208 : project.width,
     height: project.kind === 'subsystems' ? 1290 : project.height,
     // Match the featured viewer's crop to hide the source images' bottom edge.
@@ -37,6 +43,7 @@ const cadProjects: {
   })),
   {
     label: 'Over Under Robot',
+    slug: 'over-under',
     image: '/cad-4.png',
     width: 1968,
     height: 1248,
@@ -76,61 +83,76 @@ const cadProjects: {
 
 export default function Home() {
   return (
-    <main>
-      <h1 className="sr-only">Brandon Liu CAD showcase</h1>
-      <header className="print-heading print-only">
-        <p className="print-name">Brandon Liu</p>
-        <p>Mechanical Engineering · Robotics &amp; CAD</p>
-        <a href="https://brandon-liu.github.io">brandon-liu.github.io</a>
-      </header>
-      <FeaturedShowcase />
-      <section
-        className="cad-gallery"
-        id="projects"
-        aria-labelledby="projects-title"
-      >
-        <h2 className="sr-only" id="projects-title">
-          Projects
-        </h2>
-        <div className="cad-grid">
-          {cadProjects.map((project) => (
-            <article
-              className={`cad-card${project.image ? ' cad-card-with-image' : ''}`}
-              key={project.label}
-            >
-              {project.image &&
-                (project.viewBox ? (
-                  <svg
-                    viewBox={project.viewBox}
-                    preserveAspectRatio="xMidYMid meet"
-                    aria-label={project.description ?? project.label}
+    <ProjectPreviewProvider>
+      <main>
+        <h1 className="sr-only">Brandon Liu CAD showcase</h1>
+        <header className="print-heading print-only">
+          <p className="print-name">Brandon Liu</p>
+          <p>Mechanical Engineering · Robotics &amp; CAD</p>
+          <a href="https://brandon-liu.github.io">brandon-liu.github.io</a>
+        </header>
+        <FeaturedShowcase />
+        <section
+          className="cad-gallery"
+          id="projects"
+          aria-labelledby="projects-title"
+        >
+          <h2 className="sr-only" id="projects-title">
+            Projects
+          </h2>
+          <div className="cad-grid">
+            {cadProjects.map((project) => (
+              <article
+                className={`cad-card${project.image ? ' cad-card-with-image' : ''}`}
+                key={project.label}
+              >
+                {project.slug && (
+                  <ProjectPreviewLink
+                    slug={project.slug}
+                    className="cad-card-link"
                   >
-                    <title>{project.description ?? project.label}</title>
-                    <image
-                      href={project.image}
+                    <span className="sr-only">
+                      View {project.label} project details
+                    </span>
+                  </ProjectPreviewLink>
+                )}
+                {project.image &&
+                  (project.viewBox ? (
+                    <svg
+                      viewBox={project.viewBox}
+                      preserveAspectRatio="xMidYMid meet"
+                      aria-label={project.description ?? project.label}
+                    >
+                      <title>{project.description ?? project.label}</title>
+                      <image
+                        href={project.image}
+                        width={project.width}
+                        height={project.height}
+                      />
+                    </svg>
+                  ) : (
+                    <Image
+                      src={project.image}
+                      alt={project.description ?? project.label}
                       width={project.width}
                       height={project.height}
+                      unoptimized
+                      loading="eager"
+                      decoding="async"
                     />
-                  </svg>
-                ) : (
-                  <Image
-                    src={project.image}
-                    alt={project.description ?? project.label}
-                    width={project.width}
-                    height={project.height}
-                    unoptimized
-                    loading="eager"
-                    decoding="async"
-                  />
-                ))}
-              <span>{project.label}</span>
-            </article>
-          ))}
-        </div>
-      </section>
-      <AboutSection />
-      <ExperienceSection />
-      <ContactSection />
-    </main>
+                  ))}
+                <span>{project.label}</span>
+                {project.slug && (
+                  <small className="cad-card-hint">View project</small>
+                )}
+              </article>
+            ))}
+          </div>
+        </section>
+        <AboutSection />
+        <ExperienceSection />
+        <ContactSection />
+      </main>
+    </ProjectPreviewProvider>
   );
 }

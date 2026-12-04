@@ -31,6 +31,14 @@ The default development and build commands retain the local Sites setup.
 - `components/featured-projects.ts` holds the CAD images, labels, and callout coordinates.
 - `components/featured-showcase.tsx` handles project selection and scrolling.
 - `components/cad-subsystem-viewer.tsx` renders each robot's subsystem views.
+- `components/project-details.ts` holds the High Stakes, Push Back, and Over Under
+  case studies, awards, and labeled build-photo slots. Replace a slot by adding
+  its `image` (`src`, `alt`, `width`, `height`) and updating the photo description.
+- `components/project-preview.tsx` opens case studies in a native dialog from
+  the matching gallery panels and featured project links. Escape, Close, or a
+  backdrop click dismisses the dialog; the original panel regains focus.
+- `/projects/high-stakes`, `/projects/push-back`, and `/projects/over-under`
+  provide independently accessible, statically exported project pages.
 - `components/about-section.tsx` contains the coursework preview and ordered full list.
 - `components/profile-intro.tsx` keeps the introduction shared by the hero and About section.
 - `app/globals.css` contains the shared theme and responsive styles.

@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { CadSubsystemViewer } from './cad-subsystem-viewer';
 import { featuredProjects } from './featured-projects';
 import { ProfileIntro } from './profile-intro';
+import { ProjectPreviewLink } from './project-preview';
 
 export function FeaturedShowcase() {
   const [active, setActive] = useState(0);
@@ -169,6 +170,15 @@ export function FeaturedShowcase() {
                     height={project.height}
                   />
                 </svg>
+              )}
+              {project.slug && (
+                <ProjectPreviewLink
+                  slug={project.slug}
+                  className="featured-project-link"
+                  tabIndex={active === index ? 0 : -1}
+                >
+                  View {project.label} project
+                </ProjectPreviewLink>
               )}
             </div>
           ))}

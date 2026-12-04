@@ -6,6 +6,9 @@ const output = 'dist/client';
 const manifest = JSON.parse(
   readFileSync('dist/server/vinext-prerender.json', 'utf8'),
 );
+const exportedRoutes = new Set(
+  manifest.routes.map(({ route, path }) => path ?? route),
+);
 assert.ok(manifest.routes.length > 0, 'Static export contains no routes');
 assert.ok(
   manifest.routes.some(({ route }) => route === '/'),
@@ -13,7 +16,8 @@ assert.ok(
 );
 
 // Use the build manifest so added or renamed routes are checked automatically.
-for (const { route, status } of manifest.routes) {
+for (const { route: pattern, path, status } of manifest.routes) {
+  const route = path ?? pattern;
   assert.equal(status, 'rendered', `Static export failed for ${route}`);
   const page =
     route === '/'
@@ -33,7 +37,7 @@ for (const { route, status } of manifest.routes) {
   )) {
     if (reference.startsWith('//')) continue;
     assert.ok(
-      existsSync(join(output, reference)),
+      existsSync(join(output, reference)) || exportedRoutes.has(reference),
       `Missing local asset in ${file}: ${reference}`,
     );
   }

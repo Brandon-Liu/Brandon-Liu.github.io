@@ -108,7 +108,9 @@ export function SiteHeader() {
               (
                 pathname === '/'
                   ? activeSection === link.href
-                  : pathname === link.href.replace('/#', '/')
+                  : pathname === link.href.replace('/#', '/') ||
+                    (link.href === '/#projects' &&
+                      pathname.startsWith('/projects/'))
               )
                 ? 'is-active'
                 : ''
