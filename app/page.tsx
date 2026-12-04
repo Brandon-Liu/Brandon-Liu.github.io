@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Image from 'next/image';
 import { FeaturedShowcase } from '@/components/featured-showcase';
 import { AboutSection } from '@/components/about-section';
@@ -6,6 +7,12 @@ import { ContactSection } from '@/components/contact-section';
 import { featuredProjects } from '@/components/featured-projects';
 
 export const dynamic = 'force-static';
+
+export const metadata: Metadata = {
+  other: {
+    'clave-site-verification': '5vfhs2afjgden6fhp54i',
+  },
+};
 
 const cadProjects: {
   label: string;
