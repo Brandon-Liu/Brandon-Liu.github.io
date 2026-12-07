@@ -157,6 +157,26 @@ export function FeaturedShowcase() {
                   active={active === index}
                   small={project.small}
                 />
+              ) : project.slug ? (
+                <a
+                  className="featured-project-image-link"
+                  href={`/projects/${project.slug}`}
+                  aria-label={`View ${project.label} project`}
+                  tabIndex={active === index ? 0 : -1}
+                >
+                  <svg
+                    className="cad-render"
+                    viewBox={project.viewBox}
+                    preserveAspectRatio="xMidYMid meet"
+                    aria-hidden="true"
+                  >
+                    <image
+                      href={project.image}
+                      width={project.width}
+                      height={project.height}
+                    />
+                  </svg>
+                </a>
               ) : (
                 <svg
                   className="cad-render"
@@ -171,7 +191,7 @@ export function FeaturedShowcase() {
                   />
                 </svg>
               )}
-              {project.slug && (
+              {project.slug && project.kind === 'subsystems' && (
                 <ProjectPreviewLink
                   slug={project.slug}
                   className="featured-project-link"

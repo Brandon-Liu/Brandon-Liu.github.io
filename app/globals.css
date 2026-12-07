@@ -259,6 +259,18 @@ a {
   height: 100%;
   overflow: hidden;
 }
+.featured-project-image-link {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.featured-cad.is-active .featured-project-image-link {
+  pointer-events: auto;
+}
+.featured-project-image-link:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -4px;
+}
 .cad-theme-1 {
   --cad-accent: #b02b2b;
   --cad-muted: #a32d2d;

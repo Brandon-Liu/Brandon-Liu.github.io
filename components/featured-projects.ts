@@ -27,6 +27,19 @@ type FeaturedProject = {
 
 export const featuredProjects: FeaturedProject[] = [
   {
+    id: 'agrobotics',
+    slug: 'agrobotics',
+    label: 'AgRobotics Humanoid Robot',
+    theme: 'cad-theme-agrobotics',
+    kind: 'image',
+    image: '/agrobotics-field.webp',
+    width: 1600,
+    height: 1067,
+    viewBox: '0 0 1600 1067',
+    description:
+      'AgRobotics humanoid strawberry harvesting robot in a commercial field',
+  },
+  {
     id: 'cad-1',
     slug: 'high-stakes',
     label: 'High Stakes Robot',

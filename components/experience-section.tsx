@@ -4,7 +4,7 @@ const experience = [
     company: 'agrobotics',
     url: 'https://agrobotics.com/',
     role: 'Mechatronics Engineering Intern',
-    note: 'Worked on robotic arms, drive systems, and controls.',
+    note: 'Designed a 7-DOF robotic arm and compliant drive units for a strawberry harvesting and teleoperation fleet.',
   },
   {
     date: 'Aug 2023 - Present',

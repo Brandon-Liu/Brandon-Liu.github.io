@@ -7,6 +7,7 @@ export type ProjectImage = {
 
 export type ProjectDetail = {
   slug: string;
+  kicker?: string;
   title: string;
   subtitle: string;
   objective: string;
@@ -31,6 +32,119 @@ const cadImage = (src: string, alt: string): ProjectImage => ({
 });
 
 export const projectDetails: ProjectDetail[] = [
+  {
+    slug: 'agrobotics',
+    kicker: 'Agriculture Robotics / 2026',
+    title: 'AgRobotics Humanoid Robot',
+    subtitle: 'Robotic arms and a field-ready mobile platform',
+    objective:
+      'Develop a semi-humanoid mobile robot that can reach between strawberry beds, manipulate fruit, and move reliably across uneven agricultural terrain.',
+    role:
+      'As a Mechatronics Engineering Intern, I designed an in-house 7-DOF robotic arm and owned the mobile drive-system layout, compliant mounting mechanism, and complete drive-unit design. I also integrated the arm and teleoperation hardware for field-deployed data collection.',
+    image: {
+      src: '/agrobotics-field.webp',
+      alt: 'AgRobotics humanoid robot operating in a strawberry field',
+      width: 1600,
+      height: 1067,
+    },
+    photos: [
+      {
+        title: 'Arm fleet',
+        description:
+          'Custom lightweight arm development for coordinated field manipulation.',
+        image: {
+          src: '/agrobotics-arm-fleet.webp',
+          alt: 'Custom robotic arms operating in a strawberry field',
+          width: 1600,
+          height: 1067,
+        },
+      },
+      {
+        title: 'Tracked chassis',
+        description:
+          'The mobile platform, integrating the payload, controls, power, and drive hardware.',
+        image: {
+          src: '/agrobotics-chassis-top.jpg',
+          alt: 'Top view of the robot chassis and integrated electronics',
+          width: 1600,
+          height: 1067,
+        },
+      },
+      {
+        title: 'Build and integration',
+        description:
+          'Assembly and integration of the arm, chassis, and field-deployment subsystems.',
+        image: {
+          src: '/agrobotics-build.jpg',
+          alt: 'AgRobotics humanoid robot during workshop build',
+          width: 1600,
+          height: 1067,
+        },
+      },
+      {
+        title: 'Arm-link CAD',
+        description:
+          'Real CAD or assembly close-up needed for the final arm-link design.',
+      },
+      {
+        title: 'Compliant drive mount',
+        description:
+          'Real photo or CAD of the compliant mounting mechanism needed for the final portfolio.',
+      },
+    ],
+    specs: [
+      { label: 'Arm configuration', value: '7-Degrees-of-freedom' },
+      { label: 'Arm reach', value: '800 mm' },
+      { label: 'Payload', value: '4 kg' },
+      { label: 'Cost reduction', value: '31% per drive unit' },
+      { label: 'Tipping angle', value: '10° to 25°' },
+      { label: 'Fleet uptime', value: '90%' },
+    ],
+    sections: [
+      {
+        title: 'Robotic arm system',
+        description:
+          'The arm package balances reach, payload, weight, and manufacturability for repeated operation in a constrained furrow environment.',
+        points: [
+          'Designed and built an in-house 7-DOF arm with COTS BLDC harmonic actuators and CNC-machined 6061 aluminum.',
+          'Extended reach from 650 mm to approximately 800 mm.',
+          'Compared URDF models in MATLAB and demonstrated 63% higher average Yoshikawa manipulability within the required workspace than the previous OpenArm v1.',
+          'Deployed the arm across six data-collection units and two prototype robots.',
+          'Owned arm and chassis design for six teleoperation prototypes and selected Jetson Orin electronics.',
+        ],
+      },
+      {
+        title: 'Drive and mobile platform',
+        description:
+          'The mobile drive system had to support uneven crop-bed terrain, muddy operation, and long-duration field use.',
+        points: [
+          'Redesigned the drive units to consolidate parts and reduce material use while eliminating internal-rib alignment and welding.',
+          'Reduced per-unit manufacturing cost by 31% and assembly time from 3 hours to 2 hours.',
+          'Added two-axis articulation and spring-damper elements to the front and rear drive units.',
+          'Added ballast to increase the field-tested chassis tipping angle from 10° to 25°.',
+          'Sealed ingress points with O-rings and gaskets and tested the units in muddy fields.',
+        ],
+        image: {
+          src: '/agrobotics-chassis-top.jpg',
+          alt: 'Top view of the AgRobotics tracked chassis',
+          width: 1600,
+          height: 1067,
+        },
+      },
+      {
+        title: 'Build, test, and field iteration',
+        description:
+          'The project moved between CAD, fabrication, bench testing, subsystem integration, and live strawberry-field operation.',
+        points: [
+          'Built and tested CAN and RS-485 harnesses for the Orin teleoperation prototypes.',
+          'Supported approximately 1,200 collected episodes per robot per day.',
+          'Maintained 90% fleet uptime across one month of 16-hour-per-day, seven-day-per-week operation.',
+          'Selected and began integrating a waterproof Jetson Thor platform to consolidate CAN, Wi-Fi 7, and GNSS hardware.',
+        ],
+      },
+    ],
+    awards: [],
+  },
   {
     slug: 'high-stakes',
     title: 'High Stakes Robot',

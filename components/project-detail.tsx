@@ -14,7 +14,7 @@ export function ProjectDetail({
   return (
     <article className="project-detail">
       <header className="project-detail-intro">
-        <p className="project-kicker">Robotics / VEX U</p>
+        <p className="project-kicker">{project.kicker ?? 'Robotics / VEX U'}</p>
         <Heading id="project-detail-title">{project.title}</Heading>
         <p className="project-subtitle">{project.subtitle}</p>
       </header>
@@ -82,20 +82,22 @@ export function ProjectDetail({
           ))}
         </div>
       </section>
-      <section className="project-awards">
-        <SectionHeading>Awards &amp; recognition</SectionHeading>
-        <p className="project-awards-note">
-          Team results for this competition season.
-        </p>
-        <dl>
-          {project.awards.map((award) => (
-            <div key={award.event}>
-              <dt>{award.event}</dt>
-              <dd>{award.recognition}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
+      {project.awards.length > 0 && (
+        <section className="project-awards">
+          <SectionHeading>Awards &amp; recognition</SectionHeading>
+          <p className="project-awards-note">
+            Team results for this competition season.
+          </p>
+          <dl>
+            {project.awards.map((award) => (
+              <div key={award.event}>
+                <dt>{award.event}</dt>
+                <dd>{award.recognition}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
     </article>
   );
 }
