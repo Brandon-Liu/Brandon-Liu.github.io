@@ -5,6 +5,8 @@ import { AboutSection } from '@/components/about-section';
 import { ExperienceSection } from '@/components/experience-section';
 import { ContactSection } from '@/components/contact-section';
 import { featuredProjects } from '@/components/featured-projects';
+import { ProjectDetail } from '@/components/project-detail';
+import { projectDetails } from '@/components/project-details';
 import {
   ProjectPreviewLink,
   ProjectPreviewProvider,
@@ -152,6 +154,21 @@ export default function Home() {
         <AboutSection />
         <ExperienceSection />
         <ContactSection />
+        <div className="print-projects print-only">
+          {projectDetails.map((project) => (
+            <section
+              className="print-project-page"
+              key={project.slug}
+              aria-labelledby={`print-project-${project.slug}`}
+            >
+              <ProjectDetail
+                project={project}
+                popup
+                headingId={`print-project-${project.slug}`}
+              />
+            </section>
+          ))}
+        </div>
       </main>
     </ProjectPreviewProvider>
   );

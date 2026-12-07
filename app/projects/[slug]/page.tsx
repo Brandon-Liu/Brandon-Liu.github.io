@@ -38,9 +38,11 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <main className="content-page project-page">
-      <Link className="project-back-link" href="/#projects">
+      {/* Use browser navigation so the static homepage loads before resolving its anchor. */}
+      {/* oxlint-disable-next-line next/no-html-link-for-pages */}
+      <a className="project-back-link" href="/#projects">
         Back to projects
-      </Link>
+      </a>
       <ProjectDetail project={project} />
       <nav className="project-related" aria-label="More robot projects">
         {projectDetails

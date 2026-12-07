@@ -13,15 +13,29 @@ export type ProjectDetail = {
   objective: string;
   role: string;
   image: ProjectImage;
+  imageCaption: string;
   specs: { label: string; value: string }[];
   sections: {
     title: string;
     description: string;
     points: string[];
     image?: ProjectImage;
+    imageCaption?: string;
+    video?: {
+      src: string;
+      width: number;
+      height: number;
+      caption: string;
+      poster?: string;
+    };
   }[];
   awards: { event: string; recognition: string }[];
-  photos: { title: string; description: string; image?: ProjectImage }[];
+  photos: {
+    title: string;
+    description: string;
+    image?: ProjectImage;
+    video?: { src: string; width: number; height: number; poster: string };
+  }[];
 };
 
 const cadImage = (src: string, alt: string): ProjectImage => ({
@@ -35,61 +49,73 @@ export const projectDetails: ProjectDetail[] = [
   {
     slug: 'agrobotics',
     kicker: 'Agriculture Robotics / 2026',
-    title: 'AgRobotics Humanoid Robot',
+    title: 'agrobotics Robot',
     subtitle: 'Robotic arms and a field-ready mobile platform',
     objective:
       'Develop a semi-humanoid mobile robot that can reach between strawberry beds, manipulate fruit, and move reliably across uneven agricultural terrain.',
-    role:
-      'As a Mechatronics Engineering Intern, I designed an in-house 7-DOF robotic arm and owned the mobile drive-system layout, compliant mounting mechanism, and complete drive-unit design. I also integrated the arm and teleoperation hardware for field-deployed data collection.',
+    role: 'As a Mechatronics Engineering Intern, I designed an in-house 7-DOF robotic arm and owned the mobile drive-system layout, compliant mounting mechanism, and complete drive-unit design. I also integrated the arm and teleoperation hardware for field-deployed data collection.',
     image: {
       src: '/agrobotics-field.webp',
       alt: 'AgRobotics humanoid robot operating in a strawberry field',
-      width: 1600,
-      height: 1067,
+      width: 1781,
+      height: 892,
     },
+    imageCaption: 'AgRobotics robot harvesting strawberries in the field.',
     photos: [
       {
-        title: 'Arm fleet',
+        title: 'Arms in the field',
         description:
-          'Custom lightweight arm development for coordinated field manipulation.',
+          'Robotic arms and collection trays on the mobile platform in a strawberry field.',
         image: {
           src: '/agrobotics-arm-fleet.webp',
           alt: 'Custom robotic arms operating in a strawberry field',
-          width: 1600,
-          height: 1067,
+          width: 1340,
+          height: 735,
         },
       },
       {
         title: 'Tracked chassis',
         description:
-          'The mobile platform, integrating the payload, controls, power, and drive hardware.',
+          'Top view of the tracked chassis, showing the onboard electronics, wiring, and arm mounts.',
         image: {
           src: '/agrobotics-chassis-top.jpg',
           alt: 'Top view of the robot chassis and integrated electronics',
           width: 1600,
-          height: 1067,
+          height: 1200,
         },
       },
       {
         title: 'Build and integration',
         description:
-          'Assembly and integration of the arm, chassis, and field-deployment subsystems.',
+          'Workshop assembly of the robot, with the arms and chassis supported on a workbench.',
         image: {
           src: '/agrobotics-build.jpg',
           alt: 'AgRobotics humanoid robot during workshop build',
-          width: 1600,
-          height: 1067,
+          width: 1200,
+          height: 1600,
         },
       },
       {
-        title: 'Arm-link CAD',
+        title: 'Complete dual-arm assembly',
         description:
-          'Real CAD or assembly close-up needed for the final arm-link design.',
+          'Complete dual-arm assembly mounted on the test frame, showing the arm links, actuators, and wiring.',
+        image: {
+          src: '/agrobotics-dual-arm-assembly.webp',
+          alt: 'Complete AgRobotics dual-arm assembly mounted on a test frame',
+          width: 2000,
+          height: 1500,
+        },
       },
       {
-        title: 'Compliant drive mount',
+        title: 'Drive-unit interior',
         description:
-          'Real photo or CAD of the compliant mounting mechanism needed for the final portfolio.',
+          'Drive unit with its side cover removed, exposing the motor, gearbox, and internal wiring inside the aluminum housing.',
+        image: {
+          src: '/agrobotics-drive-unit-interior.webp',
+          alt: 'Open AgRobotics drive unit showing the motor, gearbox, and internal wiring',
+          width: 2000,
+          height: 1500,
+        },
       },
     ],
     specs: [
@@ -128,7 +154,22 @@ export const projectDetails: ProjectDetail[] = [
           src: '/agrobotics-chassis-top.jpg',
           alt: 'Top view of the AgRobotics tracked chassis',
           width: 1600,
-          height: 1067,
+          height: 1200,
+        },
+        imageCaption:
+          'Tracked chassis with integrated electronics, wiring, and arm mounts.',
+      },
+      {
+        title: 'Teleoperation testing',
+        description:
+          'Testing the AgRobotics teleoperation setup using a GELLO rig.',
+        points: [],
+        video: {
+          src: '/gello-rig-teleop.mp4',
+          width: 540,
+          height: 960,
+          caption: 'GELLO rig teleoperation testing for the AgRobotics robot.',
+          poster: '/gello-rig-teleop-poster.webp',
         },
       },
       {
@@ -153,21 +194,40 @@ export const projectDetails: ProjectDetail[] = [
       'Design a 15-inch robot that reaches mobile goals quickly, scores rings efficiently, and can climb a four-foot, three-rung ladder in under ten seconds.',
     role: 'I led the lift and intake subsystems from design through build and testing. Combining a two-degree-of-freedom arm with a linear-slide elevator allowed the same mechanism to score rings and climb the ladder.',
     image: cadImage('/cad-1.png', 'High Stakes full robot CAD assembly'),
+    imageCaption: 'High Stakes full robot CAD assembly.',
     photos: [
       {
         title: 'Built robot',
         description:
-          'Real photo of the assembled High Stakes robot on the field.',
+          'The assembled High Stakes robot on the practice field, showing the lift, scoring arm, and conveyor.',
+        image: {
+          src: '/high-stakes-built.webp',
+          alt: 'Assembled High Stakes robot on the practice field',
+          width: 1500,
+          height: 2000,
+        },
       },
       {
         title: 'Ladder climb',
         description:
-          'Real action photo of the lift engaging the ladder during a climb.',
+          'High Stakes robot hanging from the ladder during climb testing.',
+        image: {
+          src: '/high-stakes-ladder-climb.webp',
+          alt: 'High Stakes robot hanging from a ladder rung during climb testing',
+          width: 1500,
+          height: 2000,
+        },
       },
       {
-        title: 'Intake and lift details',
+        title: 'Workshop assembly',
         description:
-          'Real close-up of the fabricated intake, conveyor, and scoring arm.',
+          'View of the lift, scoring arm, and compact chassis during assembly.',
+        image: {
+          src: '/high-stakes-workshop-assembly.webp',
+          alt: 'High Stakes lift, scoring arm, and chassis on the workshop bench',
+          width: 2000,
+          height: 1500,
+        },
       },
     ],
     specs: [
@@ -248,20 +308,40 @@ export const projectDetails: ProjectDetail[] = [
       '/cad-3-view-3.png',
       'Push Back full slingshot robot CAD assembly',
     ),
+    imageCaption: 'Push Back full slingshot robot CAD assembly.',
     photos: [
       {
         title: 'Built robot',
         description:
-          'Real photo of the assembled Push Back robot on the field.',
+          'The assembled Push Back robot on the practice field, showing the slingshot, intake, and chassis.',
+        image: {
+          src: '/push-back-built.webp',
+          alt: 'Assembled Push Back robot beside a goal on the practice field',
+          width: 2000,
+          height: 1500,
+        },
       },
       {
         title: 'Slingshot in action',
-        description: 'Real photo of the basket, rails, and hood scoring balls.',
+        description:
+          'Slow-motion slingshot scoring test on the practice field.',
+        video: {
+          src: '/push-back-slingshot-slow-motion.mp4',
+          width: 1920,
+          height: 1080,
+          poster: '/push-back-slingshot-poster.webp',
+        },
       },
       {
-        title: 'Matchloading mechanism',
+        title: 'Slingshot close-up',
         description:
-          'Real close-up of the built matchload bar feeding the intake.',
+          'Close-up of the slingshot hood and blue hooks at the goal.',
+        image: {
+          src: '/push-back-slingshot-detail.webp',
+          alt: 'Push Back slingshot hood and blue hooks beside the goal',
+          width: 1500,
+          height: 2000,
+        },
       },
     ],
     specs: [
@@ -355,21 +435,18 @@ export const projectDetails: ProjectDetail[] = [
       width: 1968,
       height: 1248,
     },
+    imageCaption: 'Over Under full robot CAD assembly.',
     photos: [
       {
         title: 'Built robot',
         description:
-          'Real photo of the assembled Over Under robot at a match or in the workshop.',
-      },
-      {
-        title: 'Intake and flywheel',
-        description:
-          'Real close-up of the fabricated intake and flywheel with a triball.',
-      },
-      {
-        title: 'Chassis and wings',
-        description:
-          'Real photo showing the six-wheel drivetrain and deployed pneumatic wings.',
+          'Side view of the assembled Over Under robot, showing the intake linkage and low-profile chassis.',
+        image: {
+          src: '/over-under-built.webp',
+          alt: 'Side view of the Over Under robot with its intake linkage and chassis',
+          width: 2000,
+          height: 1080,
+        },
       },
     ],
     specs: [

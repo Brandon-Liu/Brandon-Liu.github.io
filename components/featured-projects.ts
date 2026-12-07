@@ -29,13 +29,13 @@ export const featuredProjects: FeaturedProject[] = [
   {
     id: 'agrobotics',
     slug: 'agrobotics',
-    label: 'AgRobotics Humanoid Robot',
+    label: 'agrobotics Robot',
     theme: 'cad-theme-agrobotics',
     kind: 'image',
     image: '/agrobotics-field.webp',
-    width: 1600,
-    height: 1067,
-    viewBox: '0 0 1600 1067',
+    width: 1781,
+    height: 892,
+    viewBox: '0 0 1781 892',
     description:
       'AgRobotics humanoid strawberry harvesting robot in a commercial field',
   },
@@ -59,7 +59,7 @@ export const featuredProjects: FeaturedProject[] = [
       },
       {
         image: '/cad-1-view-4.png?v=30180867',
-        label: 'Intake System',
+        label: 'Intake system',
         callout: { side: 'left', y: 1020, target: [540, 1060] },
       },
     ],
@@ -75,17 +75,17 @@ export const featuredProjects: FeaturedProject[] = [
       { image: '/cad-3-view-3.png', label: 'Full robot' },
       {
         image: '/cad-3-view-1.png',
-        label: 'Slingshot Assembly',
+        label: 'Slingshot assembly',
         callout: { side: 'right', y: 200, target: [770, 280] },
       },
       {
         image: '/cad-3-view-2.png',
-        label: 'Matchload Bar',
+        label: 'Matchload bar',
         callout: { side: 'left', y: 850, target: [445, 820] },
       },
       {
         image: '/cad-3-view-4.png',
-        label: 'Intake System',
+        label: 'Intake system',
         callout: { side: 'left', y: 530, target: [545, 730] },
       },
       {

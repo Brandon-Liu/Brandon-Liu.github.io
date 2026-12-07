@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import type { CadView } from './featured-projects';
+import { ProjectPreviewLink } from './project-preview';
 
 // Images and leader lines share the same coordinates so they stay registered
 // at every viewport size. The extra 350 units on either side hold the labels.
@@ -16,6 +17,7 @@ const isMobileViewport = () => window.matchMedia('(max-width: 820px)').matches;
 export function CadSubsystemViewer({
   id,
   label,
+  slug,
   views,
   selected,
   onSelect,
@@ -24,6 +26,7 @@ export function CadSubsystemViewer({
 }: {
   id: string;
   label: string;
+  slug?: string;
   views: CadView[];
   selected: number;
   onSelect: (index: number) => void;
@@ -120,6 +123,15 @@ export function CadSubsystemViewer({
             );
           })}
         </svg>
+        {slug && (
+          <ProjectPreviewLink
+            slug={slug}
+            className="featured-project-image-link cad-subsystem-project-link"
+            tabIndex={active ? 0 : -1}
+          >
+            <span className="sr-only">View {label} project details</span>
+          </ProjectPreviewLink>
+        )}
       </div>
 
       <fieldset
